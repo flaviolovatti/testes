@@ -33,7 +33,7 @@
   </nav>
   <span class="eyebrow">09 · Nível 3 · Entre sistemas</span>
   <h1>Load testing</h1>
-  <p class="lede">Um teste de carga responde quanto o sistema aguenta e o que os clientes sentem quando ele chega perto disso. A resposta depende de como o teste gera a carga. O teste mais comum usa usuários virtuais que esperam cada resposta antes de mandar o próximo pedido. Quando o sistema fica lento, eles mandam menos, e o relatório esconde a fila. Este exemplo põe a plataforma do <a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/17-cells.html">Cell-based architecture com hot connector e retry storm (software-architecture-learning, 17)</a> sob dois testes: o que esconde a fila e o que se comporta como os clientes de verdade.</p>
+  <p class="lede">Um teste de carga responde quanto o sistema aguenta e o que os clientes sentem quando ele chega perto disso. A resposta depende de como o teste gera a carga. O teste mais comum usa usuários virtuais que esperam cada resposta antes de mandar o próximo pedido. Quando o sistema fica lento, eles mandam menos, e o relatório esconde a fila. Este exemplo põe a plataforma do <a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-3/07-cells.html">Cell-based architecture com hot connector e retry storm (pagamentos-e-bancos, 07)</a> sob dois testes: o que esconde a fila e o que se comporta como os clientes de verdade.</p>
 </header>
 
 <section aria-labelledby="sim-h">
@@ -110,7 +110,7 @@
   <ul>
     <li><b>O teste alivia a carga justo quando o sistema piora.</b> Com o Boreal atendendo 8 por segundo, os 80 usuários do Boreal ficam presos esperando. Do minuto 2 ao 5, o teste devia mandar 23.400 pedidos e mandou 18.805. Os clientes de verdade não param de chegar porque o banco ficou lento.</li>
     <li><b>O relógio começa tarde (coordinated omission).</b> O pedido que devia sair às 10:00:00 e saiu às 10:00:40 aparece no relatório com a latência da resposta, não com os 40 s que esperou para sair. No cenário 1 da demo, o p99 do envio é 1 s, e o p99 contado de quando o pedido devia sair é 120 s.</li>
-    <li><b>Ninguém repete.</b> Um cliente que desiste em 30 s e tenta de novo dobra a carga no pior momento. Sem isso, o teste vê um soluço e conclui que a plataforma se recupera sozinha, quando, no <a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/17-cells.html">Cell-based architecture com hot connector e retry storm (software-architecture-learning, 17)</a>, ela não se recupera.</li>
+    <li><b>Ninguém repete.</b> Um cliente que desiste em 30 s e tenta de novo dobra a carga no pior momento. Sem isso, o teste vê um soluço e conclui que a plataforma se recupera sozinha, quando, no <a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-3/07-cells.html">Cell-based architecture com hot connector e retry storm (pagamentos-e-bancos, 07)</a>, ela não se recupera.</li>
   </ul>
 </section>
 
@@ -124,7 +124,7 @@
   <rect x="10" y="36" width="170" height="76" rx="12" class="box-soft"/>
   <text x="95" y="68" text-anchor="middle" class="t-title">260 usuários</text><text x="95" y="88" text-anchor="middle" class="t-small">um pedido por vez</text>
   <rect x="300" y="36" width="170" height="76" rx="12" class="box-soft"/>
-  <text x="385" y="68" text-anchor="middle" class="t-title">Plataforma</text><text x="385" y="88" text-anchor="middle" class="t-small"><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/17-cells.html">Cell-based architecture com hot connector e retry storm (software-architecture-learning, 17)</a></text>
+  <text x="385" y="68" text-anchor="middle" class="t-title">Plataforma</text><text x="385" y="88" text-anchor="middle" class="t-small"><a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-3/07-cells.html">Cell-based architecture com hot connector e retry storm (pagamentos-e-bancos, 07)</a></text>
   <path d="M180 58 H298" class="edge" marker-end="url(#ar)"/><text x="239" y="50" text-anchor="middle" class="t-small">envia</text>
   <path d="M298 92 H182" class="edge-dash" marker-end="url(#ar)"/><text x="239" y="110" text-anchor="middle" class="t-small">só depois da resposta</text>
   <rect x="540" y="36" width="230" height="76" rx="12" class="box-bad"/>
@@ -134,7 +134,7 @@
   <rect x="10" y="196" width="170" height="76" rx="12" class="box-accent"/>
   <text x="95" y="228" text-anchor="middle" class="t-title">Chegadas</text><text x="95" y="248" text-anchor="middle" class="t-small">130 por segundo</text>
   <rect x="300" y="196" width="170" height="76" rx="12" class="box-soft"/>
-  <text x="385" y="228" text-anchor="middle" class="t-title">Plataforma</text><text x="385" y="248" text-anchor="middle" class="t-small"><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/17-cells.html">Cell-based architecture com hot connector e retry storm (software-architecture-learning, 17)</a></text>
+  <text x="385" y="228" text-anchor="middle" class="t-title">Plataforma</text><text x="385" y="248" text-anchor="middle" class="t-small"><a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-3/07-cells.html">Cell-based architecture com hot connector e retry storm (pagamentos-e-bancos, 07)</a></text>
   <path d="M180 234 H298" class="edge" marker-end="url(#ar)"/><text x="239" y="226" text-anchor="middle" class="t-small">no relógio</text>
   <path d="M385 272 V300 H95 V274" class="edge-dash" marker-end="url(#ar)"/><text x="239" y="314" text-anchor="middle" class="t-small">desistiu em 30 s: repete uma vez</text>
   <rect x="540" y="196" width="230" height="76" rx="12" class="box-ok"/>
@@ -147,7 +147,7 @@
 <section aria-labelledby="af-h">
   <span class="eyebrow">Depois</span>
   <h2 id="af-h">Depois: chegadas abertas, relógio na chegada e clientes que repetem</h2>
-  <p>As chegadas de cada segundo são sorteadas antes de o teste começar e não dependem da plataforma. Assim, duas plataformas recebem exatamente os mesmos pedidos. A latência conta da chegada, então inclui a fila. O cliente se comporta como o do <a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/17-cells.html">Cell-based architecture com hot connector e retry storm (software-architecture-learning, 17)</a>: desiste em 30 s e, se o teste mandar, tenta de novo uma vez.</p>
+  <p>As chegadas de cada segundo são sorteadas antes de o teste começar e não dependem da plataforma. Assim, duas plataformas recebem exatamente os mesmos pedidos. A latência conta da chegada, então inclui a fila. O cliente se comporta como o do <a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-3/07-cells.html">Cell-based architecture com hot connector e retry storm (pagamentos-e-bancos, 07)</a>: desiste em 30 s e, se o teste mandar, tenta de novo uma vez.</p>
   <div class="codecol"><span class="file-tag">ChegadasAbertas.java</span><pre><code><span class="k">public</span> ChegadasAbertas(SimuladorDeBancos sim, int segundos, LongToDoubleFunction porcentagem, <span class="k">boolean</span> repete) {
     this.repete = repete;
     this.medidas = <span class="k">new</span> Medidas(segundos);
@@ -231,11 +231,11 @@
   <span class="eyebrow">Vizinhos</span>
   <h2 id="nb-h">Perguntas parecidas, respostas diferentes</h2>
   <div class="table-wrap"><table class="t"><thead><tr><th>Vizinho</th><th>Como se relaciona</th></tr></thead><tbody>
-    <tr><td>Cell-based <a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/17-cells.html">Cell-based architecture com hot connector e retry storm (software-architecture-learning, 17)</a></td><td>A plataforma sob teste. O 17 mostrou a falha metaestável num cenário escolhido. Aqui, a rampa mostra quanto de carga a provoca, e o teste sem clientes que repetem não a vê.</td></tr>
+    <tr><td>Cell-based <a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-3/07-cells.html">Cell-based architecture com hot connector e retry storm (pagamentos-e-bancos, 07)</a></td><td>A plataforma sob teste. O 17 mostrou a falha metaestável num cenário escolhido. Aqui, a rampa mostra quanto de carga a provoca, e o teste sem clientes que repetem não a vê.</td></tr>
     <tr><td><a href="08-deterministic-simulation.html">Deterministic simulation testing (08)</a></td><td>Os dois sorteiam carga com semente. A simulação procura o que dá errado com qualquer tráfego, e o teste de carga mede o que acontece com muito tráfego.</td></tr>
-    <tr><td><a href="https://flaviolovatti.github.io/software-architecture-learning/architecture/06-fitness-functions.html">Fitness functions (software-architecture-learning, 06)</a></td><td>Um p99 máximo no pipeline é uma fitness function de desempenho: o build falha se a característica piorar.</td></tr>
-    <tr><td><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/12-idempotency.html">Idempotência e resultado desconhecido (software-architecture-learning, 12)</a></td><td>O cliente que repete, no teste, precisa mandar a mesma chave. Sem ela, o teste de carga também cria transferências duplicadas.</td></tr>
-    <tr><td><a href="https://flaviolovatti.github.io/modern-java-learning/medicao/03-medir-antes-de-otimizar.html">Medir antes de otimizar (modern-java-learning, 03)</a></td><td>A mesma disciplina numa escala menor: dentro de uma JVM, o aquecimento do JIT e o código morto enganam o número antes de qualquer carga. O JMH mede o trecho; o teste de carga, o sistema.</td></tr>
+    <tr><td><a href="https://flaviolovatti.github.io/evolucao-arquitetural/nivel-2/04-fitness-functions.html">Fitness functions (evolucao-arquitetural, 04)</a></td><td>Um p99 máximo no pipeline é uma fitness function de desempenho: o build falha se a característica piorar.</td></tr>
+    <tr><td><a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-1/02-idempotency.html">Idempotência e resultado desconhecido (pagamentos-e-bancos, 02)</a></td><td>O cliente que repete, no teste, precisa mandar a mesma chave. Sem ela, o teste de carga também cria transferências duplicadas.</td></tr>
+    <tr><td><a href="https://flaviolovatti.github.io/concorrencia-e-desempenho/nivel-3/06-medir-antes-de-otimizar.html">Medir antes de otimizar (concorrencia-e-desempenho, 06)</a></td><td>A mesma disciplina numa escala menor: dentro de uma JVM, o aquecimento do JIT e o código morto enganam o número antes de qualquer carga. O JMH mede o trecho; o teste de carga, o sistema.</td></tr>
   </tbody></table></div>
 </section>
 

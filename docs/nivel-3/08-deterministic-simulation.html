@@ -39,12 +39,12 @@
 
 <section aria-labelledby="sim-h">
   <span class="eyebrow">Simulador</span>
-  <h2 id="sim-h">200 sementes contra o serviço do <a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/12-idempotency.html">Idempotência e resultado desconhecido (software-architecture-learning, 12)</a></h2>
+  <h2 id="sim-h">200 sementes contra o serviço do <a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-1/02-idempotency.html">Idempotência e resultado desconhecido (pagamentos-e-bancos, 02)</a></h2>
   <p class="hint">Cada quadrado é uma semente: uma execução inteira, com carga, relógio e falhas sorteados por ela. Troque para a regressão e clique numa semente vermelha para ver a história da transferência que quebrou. Rode a mesma semente de novo: o rastro é o mesmo.</p>
   <div class="sim" id="sim">
 <div class="toolbar">
   <div><span class="group-label">Versão do serviço</span>
-    <div class="seg"><button data-v="12" aria-pressed="false"><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/12-idempotency.html">Idempotência e resultado desconhecido (software-architecture-learning, 12)</a></button><button data-v="reg" aria-pressed="true">Com a linha a menos</button></div></div>
+    <div class="seg"><button data-v="12" aria-pressed="false"><a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-1/02-idempotency.html">Idempotência e resultado desconhecido (pagamentos-e-bancos, 02)</a></button><button data-v="reg" aria-pressed="true">Com a linha a menos</button></div></div>
   <div><span class="group-label">Chance de perder cada envio</span>
     <div class="seg"><button data-ch="-1" aria-pressed="true">Sorteada pela semente</button><button data-ch="0.05" aria-pressed="false">5%</button><button data-ch="0.2" aria-pressed="false">20%</button><button data-ch="0.5" aria-pressed="false">50%</button></div></div>
 </div>
@@ -65,7 +65,7 @@
 <section aria-labelledby="pb-h">
   <span class="eyebrow">O problema</span>
   <h2 id="pb-h">Antes: bons testes, escolhidos a dedo</h2>
-  <p>O serviço de transferências do <a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/12-idempotency.html">Idempotência e resultado desconhecido (software-architecture-learning, 12)</a> tem seis testes de exemplo, um para cada caminho que importa: a resposta perdida que a consulta encontra, o pedido perdido que é reenviado depois da janela, a consulta cedo demais que não reenvia, o banco com chave, o banco sem consulta, o cliente que repete a chave. Cada teste programa as falhas que quer, na ordem que quer.</p>
+  <p>O serviço de transferências do <a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-1/02-idempotency.html">Idempotência e resultado desconhecido (pagamentos-e-bancos, 02)</a> tem seis testes de exemplo, um para cada caminho que importa: a resposta perdida que a consulta encontra, o pedido perdido que é reenviado depois da janela, a consulta cedo demais que não reenvia, o banco com chave, o banco sem consulta, o cliente que repete a chave. Cada teste programa as falhas que quer, na ordem que quer.</p>
   <div class="codecol"><span class="file-tag">ANTES · TestesDeExemplo.java</span><pre><code><span class="k">public</span> <span class="k">static</span> Map&lt;String, Boolean&gt; rodar(Function&lt;SimuladorDeBancos, Transferencias&gt; fabrica) {
     Map&lt;String, Boolean&gt; r = <span class="k">new</span> LinkedHashMap&lt;&gt;();
     r.put("Cerrado perde a resposta: a consulta encontra", caso(fabrica, s -&gt; {
@@ -103,7 +103,7 @@
     <span class="k">return</span> r;
 }</code></pre></div>
   <p>Agora, uma refatoração que parece inofensiva: "enquanto não resolve, nada muda". A linha que reiniciava a janela depois de um reenvio sem resposta some. Os seis testes continuam verdes.</p>
-  <div class="codecol"><span class="file-tag">ComRegressao.java · a única diferença para o <a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/12-idempotency.html">Idempotência e resultado desconhecido (software-architecture-learning, 12)</a></span><pre><code><span class="k">switch</span> (res) {
+  <div class="codecol"><span class="file-tag">ComRegressao.java · a única diferença para o <a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-1/02-idempotency.html">Idempotência e resultado desconhecido (pagamentos-e-bancos, 02)</a></span><pre><code><span class="k">switch</span> (res) {
     <span class="k">case</span> ENCONTRADA, REENVIADA -&gt; {
         registro.concluir(p.chave(), <span class="k">new</span> Resposta(p.pedido().referencia(), Situacao.ACEITA));
         pendentes.remove(i--);
@@ -130,7 +130,7 @@
   <rect x="190" y="204" width="200" height="56" rx="12" class="box-soft"/><text x="290" y="227" text-anchor="middle" class="t-title">Falhas</text><text x="290" y="245" text-anchor="middle" class="t-small">pedido ou resposta perdidos</text>
   <path d="M130 130 L188 52" class="edge" marker-end="url(#ar)"/><path d="M130 140 H188" class="edge" marker-end="url(#ar)"/><path d="M130 150 L188 230" class="edge" marker-end="url(#ar)"/>
   <rect x="440" y="96" width="170" height="88" rx="14" class="box-ok"/>
-  <text x="525" y="122" text-anchor="middle" class="t-title">Serviço real</text><text x="525" y="141" text-anchor="middle" class="t-small"><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/12-idempotency.html">Idempotência e resultado desconhecido (software-architecture-learning, 12)</a>, sem mudar</text><text x="525" y="157" text-anchor="middle" class="t-small">sobre o simulador:</text><text x="525" y="172" text-anchor="middle" class="t-small">relógio injetado, sem threads</text>
+  <text x="525" y="122" text-anchor="middle" class="t-title">Serviço real</text><text x="525" y="141" text-anchor="middle" class="t-small"><a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-1/02-idempotency.html">Idempotência e resultado desconhecido (pagamentos-e-bancos, 02)</a>, sem mudar</text><text x="525" y="157" text-anchor="middle" class="t-small">sobre o simulador:</text><text x="525" y="172" text-anchor="middle" class="t-small">relógio injetado, sem threads</text>
   <path d="M390 48 L438 112" class="edge" marker-end="url(#ar)"/><path d="M390 140 H438" class="edge" marker-end="url(#ar)"/><path d="M390 232 L438 168" class="edge" marker-end="url(#ar)"/>
   <rect x="650" y="96" width="120" height="88" rx="12" class="box-bad"/>
   <text x="710" y="122" text-anchor="middle" class="t-title">Invariantes</text><text x="710" y="141" text-anchor="middle" class="t-small">a cada passo</text><text x="710" y="157" text-anchor="middle" class="t-small">e no fim</text>
@@ -138,7 +138,7 @@
   <path d="M710 184 V280 H70 V172" class="edge-dash" marker-end="url(#ar)"/>
   <text x="390" y="294" text-anchor="middle" class="t-small">quebrou: a semente e o rastro voltam, e a semente reproduz tudo</text>
 </svg>
-</div><figcaption>O que não pode existir: um segundo gerador de números, uma leitura de <code>Instant.now()</code>, uma thread cuja ordem o sistema operacional decide, uma iteração em ordem de hash de identidade. Cada um é uma fonte de variação que a semente não controla. O simulador de bancos da trilha de conectividade já nasceu assim, e foi por isso que o <a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/12-idempotency.html">Idempotência e resultado desconhecido (software-architecture-learning, 12)</a> pôde ser testado sem mudar uma linha.</figcaption></figure>
+</div><figcaption>O que não pode existir: um segundo gerador de números, uma leitura de <code>Instant.now()</code>, uma thread cuja ordem o sistema operacional decide, uma iteração em ordem de hash de identidade. Cada um é uma fonte de variação que a semente não controla. O simulador de bancos da trilha de conectividade já nasceu assim, e foi por isso que o <a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-1/02-idempotency.html">Idempotência e resultado desconhecido (pagamentos-e-bancos, 02)</a> pôde ser testado sem mudar uma linha.</figcaption></figure>
 </section>
 
 <section aria-labelledby="af-h">
@@ -220,7 +220,7 @@ s.api().resolverPendentes();                                  <span class="c">//
     <tr><td>Property-based <a href="../nivel-1/02-property-based.html">testing (02)</a></td><td>A mesma ideia, de entradas sorteadas e propriedades em vez de casos. A simulação sorteia também o tempo e as falhas, e testa o sistema inteiro em vez de uma função.</td></tr>
     <tr><td><a href="../nivel-1/03-mutation-testing.html">Mutation testing (03)</a></td><td>A regressão deste exemplo é um mutante que os seis testes deixam vivo. A simulação o mata; o teste tirado da semente passa a matá-lo também.</td></tr>
     <tr><td><a href="../nivel-1/01-test-doubles.html">Test doubles (01)</a></td><td>O simulador de bancos é um fake, com um detalhe: o comportamento dele é sorteado pela semente, e não programado pelo teste.</td></tr>
-    <tr><td><a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/12-idempotency.html">Idempotência e resultado desconhecido (software-architecture-learning, 12)</a></td><td>O alvo. A simulação confirma, em 1.000 sementes, que as regras do <a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/12-idempotency.html">Idempotência e resultado desconhecido (software-architecture-learning, 12)</a> valem nas combinações que os testes dele não escolheram.</td></tr>
+    <tr><td><a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-1/02-idempotency.html">Idempotência e resultado desconhecido (pagamentos-e-bancos, 02)</a></td><td>O alvo. A simulação confirma, em 1.000 sementes, que as regras do <a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-1/02-idempotency.html">Idempotência e resultado desconhecido (pagamentos-e-bancos, 02)</a> valem nas combinações que os testes dele não escolheram.</td></tr>
     <tr><td><a href="09-load-testing.html">Load testing (09)</a></td><td>Os dois sorteiam carga. O teste de carga mede o que acontece com muito tráfego; a simulação procura o que dá errado com qualquer tráfego.</td></tr>
   </tbody></table></div>
 </section>
@@ -349,7 +349,7 @@ s.api().resolverPendentes();                                  <span class="c">//
   <pre class="where">./mvnw -q compile exec:java -Dexec.args=08
 ./mvnw -q compile exec:java -Dexec.args=simulation-testing</pre>
   <p class="hint">Para rodar: no IntelliJ, abra <code>src/main/java/testes/simulation/SimulacaoDemo.java</code> e clique em Run. No terminal: <code>./mvnw -q compile exec:java -Dexec.args=08</code>.</p>
-  <p class="hint">Cenários: os testes de exemplo nas duas versões, 1.000 sementes contra o <a href="https://flaviolovatti.github.io/software-architecture-learning/connectivity/12-idempotency.html">Idempotência e resultado desconhecido (software-architecture-learning, 12)</a>, as mesmas contra a regressão (com o rastro da falha), a reprodução e o teste tirado da semente, a chance de falha que acha o defeito, e o que quebra o determinismo. Saída real da demo:</p>
+  <p class="hint">Cenários: os testes de exemplo nas duas versões, 1.000 sementes contra o <a href="https://flaviolovatti.github.io/pagamentos-e-bancos/nivel-1/02-idempotency.html">Idempotência e resultado desconhecido (pagamentos-e-bancos, 02)</a>, as mesmas contra a regressão (com o rastro da falha), a reprodução e o teste tirado da semente, a chance de falha que acha o defeito, e o que quebra o determinismo. Saída real da demo:</p>
   <pre class="where">==========================================================================
 1. Testes de exemplo: passam no exemplo 12 e na versão com a linha a menos
 ==========================================================================
