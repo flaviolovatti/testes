@@ -70,4 +70,4 @@ O código de cada exemplo fica em `src/main/java/testes/<pacote>`.
 
 ## Origem
 
-Os dez exemplos vieram de dois cadernos, na reorganização por tema: nove do [software-architecture-learning](https://github.com/flaviolovatti/software-architecture-learning) (antes 07, 08, 09, 24, 25, 26, 10, 18 e 19) e um do [system-design-learning](https://github.com/flaviolovatti/system-design-learning) (antes 92).
+Os dez exemplos vieram de dois cadernos, na reorganização por tema: nove do software-architecture-learning (antes 07, 08, 09, 24, 25, 26, 10, 18 e 19) e um do system-design-learning (antes 92).
