@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caderno de Testes</title>
+<meta name="description" content="Testes em Java puro, em três níveis: a unidade, código legado e entradas inesperadas e entre sistemas e sob carga. Cada exemplo tem demo executável e página com simulador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/caderno.css">
+<style>
+.idx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.idx-item { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.idx-item:hover { border-color: var(--accent); }
+.idx-item.is-done { border-color: var(--ok); }
+.idx-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 10px; text-decoration: none; color: var(--fg); flex: 1; }
+.idx-card span:last-child { color: var(--muted); font-size: 0.9rem; }
+.done { display: flex; align-items: center; gap: 8px; padding: 8px 16px 12px; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
+.done input { accent-color: var(--ok); width: 16px; height: 16px; margin: 0; }
+.is-done .done { color: var(--ok); }
+.level-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.level-count { font: 600 0.8rem var(--font-mono); color: var(--muted); }
+.level.is-done .level-count { color: var(--ok); }
+.goal { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
+.progress { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.progress .bar { height: 10px; }
+.progress .bar > i { background: var(--ok); transition: width .3s; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.steps a { font: 500 0.75rem var(--font-mono); color: var(--muted); text-decoration: none; border-top: 3px solid var(--line); padding-top: 6px; }
+.steps a.is-done { color: var(--ok); border-top-color: var(--ok); }
+.ctx { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.ctx > div { border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+</style>
+<body>
+<main>
+<header style="display:flex;flex-direction:column;gap:14px">
+  <span class="eyebrow">testes · 10 exemplos em 3 níveis</span>
+  <h1>Caderno de Testes</h1>
+  <p class="lede">Como escrever testes que pegam o defeito em vez de só passar: o dublê certo, a regra no lugar do exemplo, a pergunta que o mutante faz à suíte, o legado gravado antes de mexer, a entrada que ninguém imaginou, o contrato entre serviços, o sistema distribuído reproduzido por semente e a carga e a falha provocadas de propósito. São três níveis em ordem, e cada exemplo tem uma demo executável e uma página com simulador, diagramas, limites e perguntas de entrevista.</p>
+  <p>Este caderno faz parte da <a href="https://flaviolovatti.github.io/">Trilha dos cadernos</a>, que diz por onde começar e onde um continua o outro.</p>
+</header>
+
+<section aria-labelledby="prog-h">
+  <span class="eyebrow">Seu progresso</span>
+  <h2 id="prog-h">Estude na ordem dos níveis</h2>
+  <p class="hint">Cada nível usa o que o anterior construiu. Marque "estudado" em cada exemplo: a marcação fica só neste navegador.</p>
+  <div class="progress">
+    <div class="level-head"><b id="prog-text">0 de 10 exemplos estudados</b><button type="button" id="reset" class="hint">limpar</button></div>
+    <div class="bar" role="progressbar" aria-labelledby="prog-text" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i style="width:0%"></i></div>
+    <div class="steps"><a href="#lv1-h">1 · A unidade</a><a href="#lv2-h">2 · Legado e entradas</a><a href="#lv3-h">3 · Entre sistemas</a></div>
+  </div>
+</section>
+
+<section aria-labelledby="ctx-h">
+  <span class="eyebrow">Antes e depois</span>
+  <h2 id="ctx-h">De onde este caderno parte e para onde ele leva</h2>
+  <div class="ctx">
+    <div><b>Antes de começar</b><ul class="plain"><li><a href="https://flaviolovatti.github.io/principios-e-idiomas/nivel-1/05-dip.html">Dependency Inversion (DIP) (principios-e-idiomas, 05)</a>: a dependência invertida que deixa trocar o relógio, a rede e o banco por um dublê.</li></ul></div>
+    <div><b>Depois deste caderno</b><ul class="plain"><li><a href="https://flaviolovatti.github.io/evolucao-arquitetural/nivel-2/04-fitness-functions.html">Fitness functions (evolucao-arquitetural, 04)</a>: regras de arquitetura escritas como testes que rodam a cada commit.</li><li><a href="https://flaviolovatti.github.io/resiliencia/nivel-2/07-circuit-breaker.html">Circuit breaker (resiliencia, 07)</a>: as defesas que o chaos engineering põe à prova.</li></ul></div>
+  </div>
+</section>
+
+<section class="level" data-level="1" aria-labelledby="lv1-h">
+  <div class="level-head">
+    <span class="eyebrow">Nível 1 · 3 exemplos</span>
+    <span class="level-count" aria-live="polite"></span>
+  </div>
+  <h2 id="lv1-h">A unidade</h2>
+  <p>O teste de uma peça: com que substituir a dependência, como cobrir entradas que você não pensou e como saber se a suíte confere alguma coisa.</p>
+  <div class="goal"><b>Ao terminar este nível, você sabe:</b><ul class="plain"><li>escolher entre dummy, stub, spy, mock e fake;</li><li>escrever propriedades e deixar o gerador encolher o caso que falha;</li><li>medir a suíte por mutantes mortos, e não por linhas cobertas;</li><li>reconhecer o teste que passa sem conferir nada.</li></ul></div>
+  <div class="idx-grid">
+<div class="idx-item" data-n="01"><a class="idx-card" href="nivel-1/01-test-doubles.html"><span class="eyebrow">01</span><strong>Test doubles</strong><span>Dummy, stub, fake, spy e mock: cinco papéis para trocar uma dependência num teste. Escolher o errado é a causa mais comum de teste que quebra quando se refatora sem mudar o comportamento.</span></a><label class="done"><input type="checkbox" data-n="01"> estudado</label></div>
+<div class="idx-item" data-n="02"><a class="idx-card" href="nivel-1/02-property-based.html"><span class="eyebrow">02</span><strong>Property-based testing</strong><span>Em vez de escolher exemplos, afirme uma regra que vale para toda entrada: o computador gera centenas de casos e, ao achar uma falha, encolhe a entrada até a menor possível.</span></a><label class="done"><input type="checkbox" data-n="02"> estudado</label></div>
+<div class="idx-item" data-n="03"><a class="idx-card" href="nivel-1/03-mutation-testing.html"><span class="eyebrow">03</span><strong>Mutation testing</strong><span>Planta defeitos no código e confere se algum teste reclama: mede a qualidade dos testes, não a quantidade de linhas executadas.</span></a><label class="done"><input type="checkbox" data-n="03"> estudado</label></div>
+  </div>
+</section>
+
+<section class="level" data-level="2" aria-labelledby="lv2-h">
+  <div class="level-head">
+    <span class="eyebrow">Nível 2 · 3 exemplos</span>
+    <span class="level-count" aria-live="polite"></span>
+  </div>
+  <h2 id="lv2-h">Código legado e entradas inesperadas</h2>
+  <p>Quando não se sabe o que o código deveria fazer, gravar o que ele faz; quando a saída é grande, aprovar o texto; quando a entrada é hostil, gerar milhões delas.</p>
+  <div class="goal"><b>Ao terminar este nível, você sabe:</b><ul class="plain"><li>gravar o comportamento atual com characterization tests antes de refatorar;</li><li>tratar cada diferença depois da refatoração como decisão;</li><li>aprovar uma saída grande uma vez e revisar o diff;</li><li>guiar a geração de entradas pela cobertura e reduzir a entrada que quebra ao mínimo.</li></ul></div>
+  <div class="idx-grid">
+<div class="idx-item" data-n="04"><a class="idx-card" href="nivel-2/04-characterization.html"><span class="eyebrow">04</span><strong>Characterization tests: gravar o comportamento antes de refatorar</strong><span>Antes de mexer num legado sem testes, grave o que ele faz hoje, entrada por entrada, e veja cada diferença da reescrita como uma decisão.</span></a><label class="done"><input type="checkbox" data-n="04"> estudado</label></div>
+<div class="idx-item" data-n="05"><a class="idx-card" href="nivel-2/05-approval-testing.html"><span class="eyebrow">05</span><strong>Approval testing: o texto aprovado por uma pessoa e o diff</strong><span>Uma pessoa aprova o texto gerado uma vez. Depois, o teste compara com o aprovado, e mostra o diff quando algo muda. Relógio e ids saem da comparação.</span></a><label class="done"><input type="checkbox" data-n="05"> estudado</label></div>
+<div class="idx-item" data-n="06"><a class="idx-card" href="nivel-2/06-fuzzing.html"><span class="eyebrow">06</span><strong>Fuzzing: mutação guiada pela cobertura e a entrada mínima</strong><span>Mutação de entradas guiada pela cobertura, a entrada mínima que reproduz o defeito, e a honestidade sobre quando o feedback não compensa.</span></a><label class="done"><input type="checkbox" data-n="06"> estudado</label></div>
+  </div>
+</section>
+
+<section class="level" data-level="3" aria-labelledby="lv3-h">
+  <div class="level-head">
+    <span class="eyebrow">Nível 3 · 4 exemplos</span>
+    <span class="level-count" aria-live="polite"></span>
+  </div>
+  <h2 id="lv3-h">Entre sistemas e sob carga</h2>
+  <p>Os defeitos que só aparecem entre serviços, numa ordem rara de eventos, perto do limite ou quando algo cai.</p>
+  <div class="goal"><b>Ao terminar este nível, você sabe:</b><ul class="plain"><li>deixar o consumidor escrever o contrato que o provedor roda;</li><li>reproduzir uma falha distribuída rara a partir de uma semente;</li><li>gerar carga em modelo aberto e ler a latência sem coordinated omission;</li><li>provocar falhas em produção com hipótese, raio limitado e critério de parada.</li></ul></div>
+  <div class="idx-grid">
+<div class="idx-item" data-n="07"><a class="idx-card" href="nivel-3/07-contract-testing.html"><span class="eyebrow">07</span><strong>Consumer-driven contract testing</strong><span>Cada consumidor publica o que realmente lê da resposta, e o provedor verifica isso no próprio pipeline antes de implantar: quem muda sabe quem quebra, sem testes de ponta a ponta.</span></a><label class="done"><input type="checkbox" data-n="07"> estudado</label></div>
+<div class="idx-item" data-n="08"><a class="idx-card" href="nivel-3/08-deterministic-simulation.html"><span class="eyebrow">08</span><strong>Deterministic simulation testing</strong><span>Uma semente decide carga, tempo e falhas: 1.000 sementes contra o serviço do exemplo 12 acham a regressão que seis testes de exemplo deixam passar, e a semente reproduz tudo.</span></a><label class="done"><input type="checkbox" data-n="08"> estudado</label></div>
+<div class="idx-item" data-n="09"><a class="idx-card" href="nivel-3/09-load-testing.html"><span class="eyebrow">09</span><strong>Load testing</strong><span>Usuários virtuais que esperam a resposta escondem a fila: o modelo aberto, a latência contada da chegada e clientes que repetem mostram o joelho, o colapso e a cauda que a média esconde.</span></a><label class="done"><input type="checkbox" data-n="09"> estudado</label></div>
+<div class="idx-item" data-n="10"><a class="idx-card" href="nivel-3/10-chaos-engineering.html"><span class="eyebrow">10</span><strong>Chaos engineering</strong><span>Hipótese de estado estável com grupo controle e guarda que aborta sozinha: a dependência &quot;não crítica&quot; que esgota o pool compartilhado, raio progressivo de 1% a 100%, tempestade de retries metaestável e game day × experimento contínuo.</span></a><label class="done"><input type="checkbox" data-n="10"> estudado</label></div>
+  </div>
+</section>
+</main>
+<script>
+(() => {
+  const KEY = 'testes:estudados';
+  const load = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { return new Set(); } };
+  const save = s => { try { localStorage.setItem(KEY, JSON.stringify([...s])); } catch (e) {} };
+  let done = load();
+  const total = 10;
+  function render() {
+    document.querySelectorAll('.idx-item').forEach(el => {
+      const on = done.has(el.dataset.n);
+      el.classList.toggle('is-done', on);
+      el.querySelector('input').checked = on;
+    });
+    document.querySelectorAll('.level').forEach(lv => {
+      const items = [...lv.querySelectorAll('.idx-item')];
+      const k = items.filter(el => done.has(el.dataset.n)).length;
+      const complete = k === items.length;
+      lv.classList.toggle('is-done', complete);
+      lv.querySelector('.level-count').textContent = complete ? 'nível concluído' : k + ' de ' + items.length;
+      const step = document.querySelector('.steps a[href="#lv' + lv.dataset.level + '-h"]');
+      if (step) step.classList.toggle('is-done', complete);
+    });
+    const n = [...done].filter(x => document.querySelector('.idx-item[data-n="' + x + '"]')).length;
+    document.getElementById('prog-text').textContent = n + ' de ' + total + ' exemplos estudados';
+    const bar = document.querySelector('.progress .bar');
+    bar.setAttribute('aria-valuenow', n);
+    bar.firstElementChild.style.width = (100 * n / total) + '%';
+  }
+  document.addEventListener('change', ev => {
+    const n = ev.target.dataset && ev.target.dataset.n;
+    if (!n) return;
+    ev.target.checked ? done.add(n) : done.delete(n);
+    save(done); render();
+  });
+  document.getElementById('reset').addEventListener('click', () => { done = new Set(); save(done); render(); });
+  render();
+})();
+</script>
+</body>
+</html>
